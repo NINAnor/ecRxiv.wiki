@@ -8,13 +8,15 @@ All indicators are given a unique code:
 
 where
 
-CO = two letter country code (ISO 3166-1 alpha-2) indicator the country that the indicator applies to, or if it applies to multiple countries, the country of the main affiliation for the main author.
+`CO` = two letter country code (ISO 3166-1 alpha-2) indicator the country that the indicator applies to, or if it applies to multiple countries, the country of the main affiliation for the main author.
 
-NAME = four letter code for the indicator name (usually the first four letters of the full name, e.g. ALIE for the the indicator Alien Species)
+`NAME`= four letter code for the indicator group. Some indicators are unique, one of a kind. Others are clearly related. There are no definite rules for when two indicators beloing tot the same group, and there are no risk involved with treating two indicators are being in differetn groups when perhaps they shuold eb grouped. The indicator group is there only to ease the readability of the IDs and to group related indicators when sorting indicator list alphabetically. As a general rule, indicator groups are indicators developed by the same person or same group of indicator developers, and that relate to the same ecosystem characteristic. They may use different data, different methods, and concern different ecosystems, but they are in prinsiple trying to describe a similar aspect of the ecosystems. The letters are usually the first four letters of the full name, e.g. ALIE for indicators relating to alien species.
 
-XXX = three digit major version number. Major versions include substantial updates to the methodology or data origins behind the indicator. If the same indicator is used more-or-less in the same way for two ecosystem types, version number can also refer to ecosystem type.
+`XXX` = three digit number to distinguis indicators within the same group. If you are updating an existing indicator, i.e. creating an update that will replace the use of the existing version, then this should not affect the indicator ID, and it should not affect this number. Instead, different `XXX` can refer to alternative methodology for an indicator. If the same indicator is used more-or-less in the same way for two ecosystem types, `XXX` can also refer to ecosystem type.
 
-Each indicator (each unique indicator ID) will also have its own version number, where 000.001 denotes a dirst draft not ready for wide use, and 001.000 is used for the first operational version. The version number is not part of the indicator ID, and subsequent versions overwrite each other.
+**Versioning**
+
+Each indicator (each unique indicator ID) will also have its own version number, where 000.001 denotes a dirst draft not ready for wide use, and 001.000 is used for the first operational version. The version number is not part of the indicator ID, and subsequent versions overwrite each other. Each versions fact sheets gets their of persistent URL and citation.
 
 ## Recomended terminology
 
