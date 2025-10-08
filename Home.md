@@ -57,7 +57,7 @@ To decide the code reproducibility one should assume the data availability is go
 
 - **SILVER** - *Documented and executable*: All data handling and calculations are scripted and included in the `.qmd` file. Dependencies are clearly listed (e.g. by printing `sessionInfo()` in an R session).
 
-- **BRONSE** - *Partial code*: At least parts of the data handling or calculations are documented elsewhere (and is references to), or the code that is provided is not sufficient for reproduction.
+- **BRONZE** - *Partial code*: At least parts of the data handling or calculations are documented elsewhere (and is references to), or the code that is provided is not sufficient for reproduction.
 
 - **NONE** - *Code not available*: The documentation is limited to metadata, textual description and/or results.
 
