@@ -1,7 +1,7 @@
 # Welcome to the ecRxiv wiki!
 Here you can find some information about naming convention and the recomended terminology that is used on ecRxiv.
 
-## Naming convention
+# Naming convention
 All indicators are given a unique code:
 
 `CO_NAME_XXX`
@@ -18,7 +18,7 @@ where
 
 Each indicator (each unique indicator ID) will also have its own version number, where 000.001 denotes a dirst draft not ready for wide use, and 001.000 is used for the first operational version. The version number is not part of the indicator ID, and subsequent versions overwrite each other. Each versions fact sheets gets their of persistent URL and citation.
 
-## Recomended terminology
+# Recomended terminology
 
 |Term|Definition|
 |---|----|
@@ -34,6 +34,32 @@ Each indicator (each unique indicator ID) will also have its own version number,
 |Truncating|Refers to mapping all variable values below X<sub>0</sub> to 0 and all variable values above X<sub>100</sub> to 1 on the indicator scale|
 |Transforming|Refers to any modificatio of the default linear relationship between X<sub>0</sub> and X<sub>100</sub>, such as piecewise linear transformation using additional reference levels.|
 |Normalisation|Referes to the process for converting variables to indicators using one or severeal of scaling, truncattion, and transformation|
+
+# Open Science badges
+Individual indicator documentations are rewarded badges reflecting their conformity to open science practices. 
+Two pillars of good practice are currently recognized here: data availability and code reproducibility.
+Finally, an overall open science badge shows the minimum badge or quality across these pillars.
+
+## Data availability
+
+- **GOLD** - *Data Integrated*: data published alongside the indicator, or programmatically integrated in the workflow with a direct, unambiguous link with no barriers to access. Although not a requirement, data should ideally be FAIR, published in a trusted repository with a persistent identifier (e.g., DOI), in open, non-proprietary formats, and with rich metadata.
+
+- **SILVER** - *Data available via manual download*: includes a reference to a public repository where the data is openly published with a persistent identifier.
+
+- **BRONSE** - *Data available upon request*: data can be made available upon request, but may be in proprietary or aggregated format, and without unambiguous versioning. 
+ 
+- **NONE** - *Data restricted or not available*: data not available, under a restrictive license, or available only after payment.
+
+## Code reproducibility
+To decide the code reproducibility one should assume the data availability is gold standard. Otherwise the code would not be executable.
+
+- **GOLD** - *Fully reproducible environment*: The code is run in a fully reproducible environment (e.g. using  Docker, Nix, Renv) and all calculations are scripted and executable within the `.qmd` file.
+
+- **SILVER** - *Documented and executable*: All data handling and calculations are scripted and included in the `.qmd` file. Dependencies are clearly listed (e.g. by printing `sessionInfo()` in an R session).
+
+- **BRONSE** - *Partial code*: At least parts of the data handling or calculations are documented elsewhere (and is references to), or the code that is provided is not sufficient for reproduction.
+
+- **NONE** - *Code not available*: The documentation is limited to metadata, textual description and/or results.
 
 
 
