@@ -61,5 +61,10 @@ To decide the code reproducibility one should assume the data availability is go
 
 - **NONE** - *Code not available*: The documentation is limited to metadata, textual description and/or results.
 
+# Status badge
+Indicator fact sheets are decorated with a badge indicating the operational status of indicator:
 
+- Operational - documentation is complete, and indicator values can be calculated as described below
+- Under development - the documentation and/or the methods are incomplete and needs further development before reliable indicator values can be calculated
+- Deprecated - describing an indicator that is deprecated and not targeted for further development
 
