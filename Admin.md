@@ -44,7 +44,7 @@ cd into the folder `cd ecRxiv/` and switch to the correct branch `git switch dev
 Then we build the docker image:
 
 ```
-docker build -t ecRxiv:latest -t mittimage:$(git rev-parse --short HEAD) .
+docker build -t ecrxiv:latest -t mittimage:$(git rev-parse --short HEAD) .
 ```
 
 If you are in the same directory as the Dockerfile, use "." as the build context.
@@ -61,7 +61,7 @@ First build can take up to ~10 minutes (all layers). Subsequent builds only rebu
 Then we run the docker image:
 
 ```
-docker run -d -p <xxxx>:3838 --name ecRxiv-test ecRxiv:latest
+docker run -d -p <xxxx>:3838 --name ecrxiv-test ecrxiv:latest
 ```
 
 ... where xxx is your port (read about ports below).
