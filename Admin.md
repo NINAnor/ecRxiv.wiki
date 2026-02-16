@@ -1,14 +1,22 @@
 ## ecRxiv deployment workflow
 
 When updating the app, you should test the dockerized app on a test server before making a PR to main.
-Do the update on any branch, then replace `dev`, which will initiate a GitHub actions (`-.github/workflows/docker-build.yml`) to build the docker image.
+Do the update on any branch, then replace `dev`, which will initiate a GitHub actions (`-.github/workflows/docker-build.yml`) 
+to build the docker image.
 Don't work all the time in `dev` because every push will initiate a build (takes about 12 minutes to build).
+The GitHub actions `docker-build.yml` puts the docker image on [github](https://github.com/NINAnor/ecRxiv/pkgs/container/ecrxiv). 
+Then Miljødata needs to get notified and involved and deploy the app on the test server. 
+If the app looks good, you can merge `dev` to `main`, then another PR from `main` to `production`. This will initiate the same GitHub actions. 
+Then Miljødata needs to get notified and involved again to deploy the docker image in the external server.
 
 The server t2litdocker02.nina.no is a test server for developing Docker-based apps:
 
 - Provides rootless Docker for regular users (after a one‑time setup).
 - Can build Docker images locally.
 - Lets you connect with the VS Code “Remote Explorer” extension to develop directly on the server.
+
+
+
 
 ### Git branching strategy
 
