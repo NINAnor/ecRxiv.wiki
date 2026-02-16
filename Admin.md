@@ -1,8 +1,8 @@
 ## ecRxiv deployment workflow
 
 When updating the app, you should test the dockerized app on a test server before making a PR to main.
-Do the update on any branch, then PR to `dev`, which will initiate a GitHub actions (`-.github/workflows/docker-build.yml`) to build the docker image.
-Don't work all the time in `dev` because every push will initiate a build.
+Do the update on any branch, then replace `dev`, which will initiate a GitHub actions (`-.github/workflows/docker-build.yml`) to build the docker image.
+Don't work all the time in `dev` because every push will initiate a build (takes about 12 minutes to build).
 
 The server t2litdocker02.nina.no is a test server for developing Docker-based apps:
 
@@ -18,23 +18,15 @@ The server t2litdocker02.nina.no is a test server for developing Docker-based ap
 - production reflects what is currently deployed.
 - production can intentionally lag behind main (e.g. workflow / infrastructure changes that don't need immediate deployment)
 
-### Portainer
-
-- Portainer is managed by IT. Updating a deployed Shiny app is typically
-just a single redeploy button click.
-- It uses the server t2litdocker01.nina.no for hosting a test app; you
-can simulate production by placing it behind a reverse proxy with TLS
-certificates.
-- Use Portainer (or a TLS‑protected proxy) when handling passwords/secrets so credentials aren’t exposed to passive network sniffing.
-
 ### Push ecRxiv to production
 
 - The dev branch contains future changes; merge it into main before promoting to production.
 - Domain / DNS / config for ecrxiv.com is already set correctly.
-- Our NGINX reverse proxy server need a configuration for ecrxiv.com.
-- The service with metadata needs to be added into the Miljodata Infrastructure repo
+- For Miljødata: The service with metadata needs to be added into the Miljodata Infrastructure repo
 
 ### Ports
+
+Rootless Docker is an alternative way to test the app yourself, without initiationg the github actions build workflow.
 
 - Rootless Docker cannot directly publish privileged ( < 1024 ) host ports;
 choose a high, unused port (e.g. 3839, 3840, etc.).
@@ -44,8 +36,10 @@ ports: e.g. 3840:3838, 3841:3838.
 
 
 ### Dockerfile
-- Can be cleaned up; remove redundant packages to shrink image size.
-- Should not run as root. Add a non‑root user (`RUN useradd -m app && chown -R app /app` then `USER app`) so the process runs with least privielege.
+
+- Task: Can be cleaned up; remove redundant packages to shrink image size.
+- When running the github actions for docker-build-yml this puts the docker image in [github](https://github.com/NINAnor/ecRxiv/pkgs/container/ecrxiv)(NINAnor, packages, ecRxiv). 
+- Should not run as root. Add a non‑root user (`RUN useradd -m app && chown -R app /app` then `USER app`) so the process runs with least privilege.
 
 
 ### Docker commands
