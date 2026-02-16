@@ -24,8 +24,9 @@ Then Miljødata needs to get notified and involved again to deploy the docker im
 ### B. Internal deployment (Rootless docker)
 Rootless Docker is an alternative way to test the app yourself, without initiating the github actions build workflow.
 This workflow require no help from Miljødata, so it's an easy way for you to test the app yourself.
+You follow the same steps as above, just that you don't need to initiate the github actions by pushing to `dev`. When you are ok with the testing, you can merge you updates to main, and make a PR to production. Then notify Miljødata to deploy the image to the external production server.
 
-Start by ssh into the test server
+Start by ssh into the test server. Open power shell and type:
 
 ```
 ssh t2litdocker02.nina.no
@@ -43,15 +44,17 @@ cd into the folder `cd ecRxiv/` and switch to the correct branch `git switch dev
 Then we build the docker image:
 
 ```
-# If you are in the same directory as the Dockerfile, use "." as the build context.
-# Otherwise replace "." with the path to the directory containing the Dockerfile.
 docker build -t ecRxiv:latest -t mittimage:$(git rev-parse --short HEAD) .
-# Second tag includes the short commit hash for traceability.
-# Helpful flags:
-# --no-cache Build from scratch ignoring layer cache.
-# --pull Re-pull the base image even if present locally.
-# -f <file> Use an alternate Dockerfile name/path.
 ```
+
+If you are in the same directory as the Dockerfile, use "." as the build context.
+Otherwise replace "." with the path to the directory containing the Dockerfile.
+Second tag includes the short commit hash for traceability.
+
+Helpful flags:
+- --no-cache Build from scratch ignoring layer cache.
+- --pull Re-pull the base image even if present locally.
+- -f <file> Use an alternate Dockerfile name/path.
 
 First build can take up to ~10 minutes (all layers). Subsequent builds only rebuild changed layers.
 
