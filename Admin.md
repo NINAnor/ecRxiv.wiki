@@ -1,7 +1,7 @@
 ## ecRxiv deployment workflow
 
 When updating the app, you should test the dockerized app on a test server before making a PR to main.
-Do the update on any branch, then PR to `dev`, which will initiate a GitHub actions to build the docker image.
+Do the update on any branch, then PR to `dev`, which will initiate a GitHub actions (`-.github/workflows/docker-build.yml`) to build the docker image.
 Don't work all the time in `dev` because every push will initiate a build.
 
 The server t2litdocker02.nina.no is a test server for developing Docker-based apps:
@@ -44,12 +44,14 @@ ports: e.g. 3840:3838, 3841:3838.
 
 
 ### Dockerfile
-• Can be cleaned up; remove redundant packages to shrink image size.
-• Should not run as root. Add a non‑root user (RUN useradd -m app &&
-chown -R app /app then USER app) so the process runs with least privilege.
-Docker commands
-Clone/pull the ecRxiv repo on t2litdocker02.nina.no and cd into the folder
-with the Dockerfile (currently in the dev branch).
+- Can be cleaned up; remove redundant packages to shrink image size.
+- Should not run as root. Add a non‑root user (`RUN useradd -m app && chown -R app /app` then `USER app`) so the process runs with least privielege.
+
+
+### Docker commands
+
+Clone/pull the ecRxiv repo on t2litdocker02.nina.no and cd into the folder with the Dockerfile (currently in the dev branch).
+```
 # If you are in the same directory as the Dockerfile, use "." as the build context.
 # Otherwise replace "." with the path to the directory containing the Dockerfile.
 docker build -t ecRxiv:latest -t mittimage:$(git rev-parse --short HEAD) .
@@ -72,3 +74,4 @@ docker ps -a
 CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES
 634e28a8341c ecrxiv-app:latest "/init" 38 seconds ago Up 28 seconds (healthy) 0.0.0.0:3831->3838/tcp, [::]:3831->3838/tcp ecRxiv
 a5a63b73f1ff ecrxiv-app:latest "/init" 2 days ago Up 2 days (healthy) 
+```
