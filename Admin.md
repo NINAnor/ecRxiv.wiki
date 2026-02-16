@@ -1,40 +1,26 @@
 ## ecRxiv deployment workflow
 
 When updating the app, you should test the dockerized app on a test server before making a PR to main.
-Do the update on any branch, then replace `dev`, which will initiate a GitHub actions (`-.github/workflows/docker-build.yml`) 
+There are two ways of testing. 
+
+A. External deployment and testing 
+B. Internal deployment and testing
+
+### A. External deployment
+A PR to `dev` will initiate a GitHub actions (`-.github/workflows/docker-build.yml`) 
+to build the docker image, which you then can get Miljødata to put on the external server (e.g. for external/client review). 
+Or, you can test the app on a test server using rootless docker. Rootless docker is recommended always. The external server route is only needed occasionally.
+
+Do the update on any branch, then replace `dev` (e.g. clean and PR into `dev`), which will initiate a GitHub actions (`-.github/workflows/docker-build.yml`) 
 to build the docker image.
-When running the github actions for docker-build-yml this puts the docker image in [github](https://github.com/NINAnor/ecRxiv/pkgs/container/ecrxiv)(NINAnor, packages, ecRxiv).
+This then puts the docker image on [github](https://github.com/NINAnor/ecRxiv/pkgs/container/ecrxiv).
 Don't work all the time in `dev` because every push will initiate a build (takes about 12 minutes to build).
-The GitHub actions `docker-build.yml` puts the docker image on [github](https://github.com/NINAnor/ecRxiv/pkgs/container/ecrxiv). 
-Then Miljødata needs to get notified and involved and deploy the app on the test server. 
+To deploy the app externally, Miljødata needs to get notified and involved and deploy the app on the test server. 
+
 If the app looks good, you can merge `dev` to `main`, then another PR from `main` to `production`. This will initiate the same GitHub actions. 
 Then Miljødata needs to get notified and involved again to deploy the docker image in the external server.
 
-The server t2litdocker02.nina.no is a test server for developing Docker-based apps:
-
-- Provides rootless Docker for regular users (after a one‑time setup).
-- Can build Docker images locally.
-- Lets you connect with the VS Code “Remote Explorer” extension to develop directly on the server.
-
-
-
-
-### Git branching strategy
-
-- Branches in use: template (default), submission, dev, main, and production.
-- main and production branches are protected.
-- main should contain the latest merged, tested code.
-- production reflects what is currently deployed.
-- production can intentionally lag behind main (e.g. workflow / infrastructure changes that don't need immediate deployment)
-
-### Push ecRxiv to production
-
-- The dev branch contains future changes; merge it into main before promoting to production.
-- Domain / DNS / config for ecrxiv.com is already set correctly.
-- For Miljødata: The service with metadata needs to be added into the Miljodata Infrastructure repo
-
-
-### Rootless docker
+### B. Internal deployment (Rootless docker)
 Rootless Docker is an alternative way to test the app yourself, without initiating the github actions build workflow.
 This workflow require no help from Miljødata, so it's an easy way for you to test the app yourself.
 
@@ -72,13 +58,12 @@ Then we run the docker image:
 
 ```
 docker run -d -p <xxxx>:3838 --name ecRxiv-test ecRxiv:latest
-
 ```
 
 ... where xxx is your port (read about ports below).
 
 
-To view the app in your web broser:
+To view the app in your web browser:
 
 `http://t2litdocker02.nina.no:xxxx`
 
@@ -102,6 +87,14 @@ CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES
 a5a63b73f1ff ecrxiv-app:latest "/init" 2 days ago Up 2 days (healthy) 
 ```
 
+We have gotten this error before:
+
+```
+ERROR: failed to build: failed to solve: ResourceExhausted: failed to copy files: userspace copy failed: write /srv/shiny-server/indicators/NO_BUMB_001_002/R/NO_BUMB_001_002_version_000_003.html: no space left on device
+```
+
+meaning the server ran out of harddrive space. Ask Miljødata for more space and re-run.
+
 
 #### Ports
 - Rootless Docker cannot directly publish privileged ( < 1024 ) host ports;
@@ -109,6 +102,26 @@ choose a high, unused port (e.g. 3839, 3840, etc.).
 - Each container must map to a unique host port. The default internal Shiny
 port is 3838, so you can run multiple containers by mapping different host
 ports: e.g. 3840:3838, 3841:3838.
+
+
+
+
+
+### Git branching strategy
+
+- Branches in use: template (default), submission, dev, main, and production.
+- main and production branches are protected.
+- main should contain the latest merged, tested code.
+- production reflects what is currently deployed.
+- production can intentionally lag behind main (e.g. workflow / infrastructure changes that don't need immediate deployment)
+
+### Push ecRxiv to production
+
+- The dev branch contains future changes; merge it into main before promoting to production.
+- Domain / DNS / config for ecrxiv.com is already set correctly.
+- For Miljødata: The service with metadata needs to be added into the Miljodata Infrastructure repo
+
+
 
 
 
