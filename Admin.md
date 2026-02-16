@@ -4,6 +4,7 @@ When updating the app, you should test the dockerized app on a test server befor
 There are two ways of testing. 
 
 A. External deployment and testing 
+
 B. Internal deployment and testing
 
 ### A. External deployment
