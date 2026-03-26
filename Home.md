@@ -14,7 +14,7 @@ where
 
 `XXX` = three digit number to distinguis indicators within the same group. If you are updating an existing indicator, i.e. creating an update that will replace the use of the existing version, then this should not affect the indicator ID, and it should not affect this number. Instead, different `XXX` can refer to alternative methodology for an indicator. If the same indicator is used more-or-less in the same way for two ecosystem types, `XXX` can also refer to ecosystem type.
 
-**Versioning**
+# Versioning
 
 Each indicator (each unique indicator ID) will also have its own version number with a form of MAJOR.MINOR.PATCH, or `x.y.z`, following the [Semantic Versioning system](https://semver.org/). 
 
