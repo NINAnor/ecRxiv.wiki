@@ -16,7 +16,13 @@ where
 
 **Versioning**
 
-Each indicator (each unique indicator ID) will also have its own version number, where 000.001 denotes a dirst draft not ready for wide use, and 001.000 is used for the first operational version. The version number is not part of the indicator ID, and subsequent versions overwrite each other. Each versions fact sheets gets their of persistent URL and citation.
+Each indicator (each unique indicator ID) will also have its own version number with a form of MAJOR.MINOR.PATCH, or `x.y.z`, following the [Semantic Versioning system](https://semver.org/). 
+
+- z is for changes that don't affect the numbers (indicator values).
+- y is for changes that include new data, like an update.
+- x is for when new concepts are introduced, like new reference levels etc.
+
+Version 0.1.0 denotes a draft or beta version, not ready for wide use. Version 1.0.0. is used for the first operational version. The version number is not part of the indicator ID. Each version update (whether major, minor or patch updates) get their own persistent URL and citation.
 
 # Recomended terminology
 
