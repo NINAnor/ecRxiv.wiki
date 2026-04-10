@@ -74,3 +74,164 @@ Indicator fact sheets are decorated with a badge indicating the operational stat
 - Under development - the documentation and/or the methods are incomplete and needs further development before reliable indicator values can be calculated
 - Deprecated - describing an indicator that is deprecated and not targeted for further development
 
+# License
+
+All submissions are automaticlly assigned the GNU GPL v3 license. If you want to use a different license, please contact ecRxiv admin to get help. It is possible, but we just need to create a the correct badge for the license you want to have, and to include it in the html output.
+
+# Ecosystem typology
+
+In the top YAML of template.qmd you are asked to add information about _Realm_, _Biome_, and _Ecosystem_. We follow the [GET](https://global-ecosystems.org/). Please use the following standardized names:
+
+**REALMS**
+
+* Terrestrial (T)
+* Freshwater (F)
+* Marine (M)
+* Subterranean (S)
+* Subterranean-Freshwater (SF)
+* Subterranean-Marine (SM)
+* Freshwater-Terrestrial (TF)
+* Marine-Terrestrial (MT)
+* Marine-Freshwater-Terrestrial (MFT)
+
+**BIOME**
+
+* T1 Tropical-subtropical forests biome
+* T2 Temperate-boreal forests and woodlands biome
+* T3 Shrublands and shrubby woodlands biome
+* T4 Savannas and grasslands biome
+* T5 Deserts and semi-deserts biome
+* T6 Polar-alpine (cryogenic) biome
+* T7 Intensive land-use biome
+* S1 Subterranean lithic biome
+* S2 Anthropogenic subterranean voids biome
+* SF1 Subterranean freshwaters biome
+* SF2 Anthropogenic subterranean freshwaters biome
+* SM1 Subterranean tidal biome
+* TF1 Palustrine wetlands biome
+* F1 Rivers and streams biome
+* F2 Lakes biome
+* F3 Artificial wetlands biome
+* FM1 Semi-confined transitional waters biome
+* M1 Marine shelf biome
+* M2 Pelagic ocean waters biome
+* M3 Deep sea floors biome
+* M4 Anthropogenic marine biome
+* MT1 Shorelines biome
+* MT2 Supralittoral coastal biome
+* MT3 Anthropogenic shorelines biome
+* MFT1 Brackish tidal biome
+
+**ECOSYSTEM**
+
+* T1.3 Trop montane rainforests
+* T1.4 Trop heath forests
+* T1.2 Trop dry forests
+* T1.1 Trop lowland rainforests
+* T2.1 Boreal/montane forests
+* T2.2 Deciduous temperate forests
+* T2.3 Oceanic temp rainforests
+* T2.4 Warm temp rainforests
+* T2.5 Temp pyric humid forests
+* T2.6 Temp sclerophyll forests
+* T3.1 Seas dry trop shrublands
+* T3.4 Rocky pavements
+* T3.2 Seas dry temp shrublands
+* T3.3 Cool temp heathlands
+* T4.4 Temp woodlands
+* T4.1 Trophic savannas
+* T4.2 Pyric tussock savannas
+* T4.3 Hummock savannas
+* T4.5 Temperate grasslands
+* T5.3 Sclerophyll hot deserts
+* T5.5 Hyper-arid deserts
+* T5.4 Cool temperate deserts
+* T5.2 Succulent/Thorny deserts
+* T5.1 Semi-desert steppe
+* T6.5 Trop alpine grassland
+* T6.1 Permanent snow
+* T6.2 Polar/alpine rock
+* T6.3 Polar tundra
+* T6.4 Temp alpine grasslands
+* T7.4 Urban and industrial
+* T7.1 Croplands
+* T7.2 Sown pastures and fields
+* T7.3 Plantations
+* T7.5 Semi-natural old fields
+* TF1.2 Temp forested wetlands
+* TF1.1 Trop flooded/peat forests
+* TF1.3 Permanent marshes
+* TF1.4 Seasonal floodplain marshes
+* TF1.5 Episodic arid floodplains
+* TF1.6 Boreal/temperate bogs
+* TF1.7 Boreal/temperate fens
+* F1.5 Season lowland rivers
+* F1.4 Season upland strems
+* F1.3 Freeze-thaw streams
+* F1.2 Perm lowland rivers
+* F1.1 Perm upland streams
+* F1.7 Large rivers
+* F1.6 Episodic arid rivers
+* F2.10 Subglacial lakes
+* F2.1 Large perm lakes
+* F2.2 Small perm lakes
+* F2.3 Seasonal lakes
+* F2.4 Freeze-thaw lakes
+* F2.5 Ephemeral lakes
+* F2.6 Perm salt lakes
+* F2.8 Artesian springs/oases
+* F2.9 Geothermal wetlands
+* F2.7 Ephem salt lakes
+* F3.2 Constructed lacustrine wetlands
+* F3.3 Rice paddies
+* F3.4 Freshwater aquafarms
+* F3.5 Canals and drains
+* F3.1 Large reservoirs
+* FM1.2 Riverine estuaries and bays
+* FM1.1 Deepwater coastal inlets
+* FM1.3 Closed/open inlets
+* M1.5 Marine animal forests
+* M1.9 Upwelling zones
+* M1.8 Subtidal mud plains
+* M1.7 Subtidal sand beds
+* M1.6 Subtidal rock reefs
+* M1.4 Shellfish beds and reefs
+* M1.3 Photic coral reefs
+* M1.2 Kelp forests
+* M1.1 Seagrass meadows
+* M1.10 Rhodolith beds
+* M2.2 Mesopelagic ocean waters
+* M2.5 Sea ice
+* M2.3 Bathypelagic ocean waters
+* M2.1 Epipelagic waters
+* M2.4 Abyssopelagic ocean waters
+* M3.4 Seamounts
+* M3.7 Chemosynthetic
+* M3.6 Hadal
+* M3.1 Continental slopes
+* M3.5 Deepwater biogenic beds
+* M3.2 Submarine canyons
+* M3.3 Abyssal plains
+* M4.1 Submerged artificial structures
+* M4.2 Marine aquafarms
+* MFT1.3 Coastal saltmarsh
+* MFT1.1 River deltas
+* MFT1.2 Intertidal forests
+* MT1.1 Rocky shores
+* MT1.3 Sandy shores
+* MT1.2 Muddy shores
+* MT1.4 Cobble shores
+* MT2.2 Seabird rookeries
+* MT2.1 Coastal shrublands and grasslands
+* MT3.1 Artificial shores
+* S1.1 Aerobic caves
+* S1.2 Endolithic systems
+* S2.1 Anthropogenic subterranean voids
+* SF1.1 Underground streams and pools
+* SF1.2 Groundwater ecosystems
+* SF2.2 Flooded mines
+* SF2.1 Water pipes and canals
+* SM1.2 Anchialine pools
+* SM1.1 Anchialine caves
+* SM1.3 Sea caves
+
