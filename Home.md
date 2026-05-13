@@ -78,7 +78,9 @@ Indicator fact sheets are decorated with a badge indicating the operational stat
 
 All submissions are automaticlly assigned the GNU GPL v3 license. If you want to use a different license, please contact ecRxiv admin to get help. It is possible, but we just need to create a the correct badge for the license you want to have, and to include it in the html output.
 
-# ECT
+# Ecosystem Condition Typology (SEEA ECT)
+
+based on [Czúcz et al., 2021](https://oneecosystem.pensoft.net/article/58218/)
 
 **Abiotic ecosystem characteristics** |  
 -- | --
