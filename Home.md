@@ -80,16 +80,16 @@ All submissions are automaticlly assigned the GNU GPL v3 license. If you want to
 
 # ECT
 
-Group A: Abiotic ecosystem characteristics |  
+**Abiotic ecosystem characteristics** |  
 -- | --
-  | Class A1. Physical state characteristics: physical descriptors of the abiotic components of the ecosystem(e.g. soil structure, water availability) | (EEC, EI)
-  | Class A2. Chemical state characteristics: chemical composition of abiotic ecosystem compartments (e.g. soil nutrient levels, water quality, air pollutant concentrations) | (EEC, EI)
-Group B: Biotic ecosystem characteristics |  
-  | Class B1. Compositional state characteristics: composition / diversity of ecological communities at a given location and time (e.g. presence / abundance of key species, diversity of relevant species groups) | EEC, EI (EBV)
-  | Class B2. Structural state characteristics: aggregate properties (e.g. mass, density) of the whole ecosystem or its main biotic components (e.g. total biomass, canopy coverage, chlorophyll content, annual maximum NDVI) | EI, EBV (EEC)
-  | Class B3. Functional state characteristics: summary statistics (e.g. frequency, intensity) of the biological, chemical and physical interactions between the main ecosystem compartments (e.g. primary productivity, community age, disturbance frequency) | (EEC, EI, EBV)
-Group C: Landscape level characteristics |  
-  | Class C1. Landscape and seascape characteristics: metrics describing mosaics of ecosystem types at coarse (landscape, seascape) spatial scales (e.g. landscape diversity, connectivity, fragmentation)
+  | Class *A1. Physical state characteristics*: physical descriptors of the abiotic components of the ecosystem(e.g. soil structure, water availability)
+  | Class *A2. Chemical state characteristics*: chemical composition of abiotic ecosystem compartments (e.g. soil nutrient levels, water quality, air pollutant concentrations)
+**Biotic ecosystem characteristics** |  
+  | Class *B1. Compositional state characteristics*: composition / diversity of ecological communities at a given location and time (e.g. presence / abundance of key species, diversity of relevant species groups) | EEC, EI (EBV)
+  | Class *B2. Structural state characteristics*: aggregate properties (e.g. mass, density) of the whole ecosystem or its main biotic components (e.g. total biomass, canopy coverage, chlorophyll content, annual maximum NDVI) | EI, EBV (EEC)
+  | Class *B3. Functional state characteristics*: summary statistics (e.g. frequency, intensity) of the biological, chemical and physical interactions between the main ecosystem compartments (e.g. primary productivity, community age, disturbance frequency) | (EEC, EI, EBV)
+**Landscape level characteristics** |  
+  | *Class C1. Landscape and seascape characteristics*: metrics describing mosaics of ecosystem types at coarse (landscape, seascape) spatial scales (e.g. landscape diversity, connectivity, fragmentation)
 
 
 # Ecosystem typology
