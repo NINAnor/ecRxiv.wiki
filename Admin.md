@@ -126,6 +126,80 @@ ports: e.g. 3840:3838, 3841:3838.
 - For Miljødata: The service with metadata needs to be added into the Miljodata Infrastructure repo
 
 
+## PR review checklist
 
+All new PRs must go through a standardised general reproducibility check. It may or may not include a more thorough code review. The PR reviewer opens a new issue for each PR, using the `PR review checklist (for admin)` form. This wiki page gives some extra guidance for how to use this form. 
 
+### Add a title
+Titles should for example look like `[New PR]: NO_BIRD_005_006` or `[New PR]: NO_CONN_002`.
 
+### PR number
+You can find this number in the PR, right after the title.
+
+### Change PR branch
+PRs should be made to the `submission `branch, but in order to keep that branch clean, we edit the PR so that it goes to a new branch. Start by creating a new branch from template (or submission; they should be the same). Name it submission-INDICATORID, where you replace INDICATORID with the actual ID. Then open the PR and click edit. This is the little pencil symbol directly after the PR title. It looks like it there just to change the title, but it also allows you to change the base branch from a dropdown menu. Change the base branch to submission-INDICATORID.
+
+### Indicator ID
+You can read about the naming convention on the wiki page. If unsure that the ID is correct, check _Issues_ for discussion about indicator ID. The authors may have used the application form. Make sure you label the OR with the indicator ID(s). Create a new label if needed. This makes it easy to collate the review and publication history for the indicator. 
+
+### Modified files
+Check that there are no unreasonably big files or too many files (e.g. html_files, old drafts or cashed files folders). Are any non-relevant files included? This is a common mistake that authors make.
+
+### Metadata
+Check each term carefully in the top YAML. If you find a problem, first make the author aware in the PR by starting a review and adding a comment to the specific line of code. For unresolved issues, you can add a comment in the issue to explain why it is unresolved. 
+
+### Data permission
+We will not publish workflows that do not show they have the correct data permissions or which don't disclose their data sources to some degree. This is not saying the data needs to be open, but the authors should describe what the data is, and if or how it can be accessed. 
+
+### File structure
+Look at the quarto file and check that the document structure (headers etc.) is more or less according to the template.
+
+### Bibliography
+Check that in-text citations included in a reference list, alternatively as hyperlinks. 
+
+### HTML
+The HTML is included and looks good. To view it, open the html from the PR and view it by pasting this string to the start of the URL: http://htmlpreview.github.io/?. You can also open the html from your IDE after you have cloned the PR (see next step). 
+
+### Render
+ecRxiv needs to be able to render the .qmd locally for typesetting purposes. This is required, even if we don't have access to all the data that the full workflow uses. Parts of the workflow that use external data therefore needs to be bypassed, or cached, so that the .qmd can still render. 
+Start by cloning the PR with this command: `git fetch origin pull/ID/head:BRANCH_NAME`, where ID is the ID for the PR which you can see in the PR's title following a hash tag. It's usually a three or four digit number. BRANCH_NAME you can make up yourself. A suggestion is to use the indicator ID followed by code-review. Then switch to that branch: `git switch BRANCH_NAME`. Now try to render the .qmd file. 
+
+### Check existing issues
+Search within open and closed issues for the indicator ID and verify that they have been addressed, i.e. that the authors have replied with a comment to the issues.
+
+### Code review (optional)
+A more comprehensive code review can be done at this stage, depending on the project and the requests from the authors. **With code review we mean a review of the text and code, besides that which pertains to meta data and technical requirement for rendering the HTML.** Instead we are talking about the analysis part of the workflow, including code added as code chunks, as well as the textual part of the documentation. Go to the PR to start a review. You can make general comments, or specific comments referring to specific lines of code. 
+
+You may need to start a similar review of the PR for addressing deficiencies retaining to some of the earier points in the checklist, but you should not check this box unless you have done a code review, defined as we have here.  
+
+When a code review (as defined above) has been done, the reviewers name should be added to the start of the HTML. Do this by adding the following part to the top YAML during typesetting: 
+
+```
+codeReviewers:
+  - name: Jane Smith
+    email: jane.smith@example.no
+    affiliations:
+      - id: reviewerInst
+        name: Example Institute
+    reviewType: code review
+    github: janesmith
+  - name: John Doe
+    affiliations:
+      - ref: myID
+    reviewType: reproducibility check
+    github: johndoe
+```
+
+If only a general reproducibility check has been performed, instead add this:
+
+```
+codeReviewers:
+  - name: Code review not performed
+```
+
+### After acceptance - typesetting
+After the PR is accepted you can merge the PR into the submission-INDICATORID branch. Start a new branch called `typesetting-INDICATORID` where you make the necessary adjustments to the .qmd file. Render the HTML, them make a pull request to ´the original ´submission-INDICATORID`. A link to this PR can then be sent to the author as a proof version o be approved (this may not be needed, depending on the project). After the proof has been approved, you may merge the PR. Then open a new branch from main and call it `upload-INDICATORID`. Here you may upload just the files you need, into a folder called `indicators/INDICATORID`. The easiest way to to this is often to use the _add files by upload_ feature in the GitHub web application. Make sure you label the PR with the indicator ID. When you now merge the PR into main, the indicator is officially published.
+
+#### Stable HTML
+Each version of the indicator should have a stable HTML located in the same
+folder as the most recent HTML. HTML's on ecRxiv are self-contained, so if there is a myHTML_files/ folder in the PR, it can be deleted and it should not affect the HTML. This means you can simply make a copy of the HTML and rename it to make a stable HTML. Name it like this: INDICATORID_XXX_version_x_y_z; where XXX is the indicator ID number, and x.y.z is the version number.
