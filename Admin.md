@@ -1,5 +1,5 @@
 ## ecRxiv deployment workflow
-
+ 
 
 When updating the app, you should test the dockerized app on a test server before making a PR to main.
 There are two ways of testing. 
@@ -119,6 +119,56 @@ ports: e.g. 3840:3838, 3841:3838.
 - main should contain the latest merged, tested code.
 - production reflects what is currently deployed.
 - production can intentionally lag behind main (e.g. workflow / infrastructure changes that don't need immediate deployment)
+
+Here is a simple overview of the different branches and how they are names and how they interact:
+
+```mermaid
+gitGraph
+    branch template order: 4
+    commit id: "Template files"
+
+    checkout template 
+    branch submission order: 5
+    commit id: " "
+    
+    checkout main
+    commit id: "Existing code"
+    branch production order: 2
+    commit id: "Previous release"
+
+    checkout template
+    branch author-fork order: 8
+    commit id: "Develop workflow"   
+    commit id: "Submit PR to 'submission"
+    commit id: "Revise after review"
+ 
+    checkout submission
+    branch submission_INDICATOR_ID order: 7
+    
+    checkout submission_INDICATOR_ID
+    merge "author-fork" id: "Accept PR"
+
+    branch typeset_INDICATOR_ID order: 6
+    commit id: "Typesetting"
+
+    checkout submission_INDICATOR_ID
+    merge "typeset_INDICATOR_ID" id: "Approve proof"
+
+    checkout main
+    branch upload_INDICATOR_ID order: 3
+    commit id: "Add approved files"
+    commit id: "Prepare publication"
+
+    checkout main
+    merge upload_INDICATOR_ID id: "Publish indicator" type: HIGHLIGHT
+    
+    checkout production
+    merge main id: "Deploy" type: HIGHLIGHT
+
+    checkout template
+    commit id: "Update template"
+   
+```
 
 ### Push ecRxiv to production
 
