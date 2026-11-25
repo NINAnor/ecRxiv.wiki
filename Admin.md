@@ -1,5 +1,6 @@
 ## ecRxiv deployment workflow
 
+
 When updating the app, you should test the dockerized app on a test server before making a PR to main.
 There are two ways of testing. 
 
@@ -203,3 +204,5 @@ After the PR is accepted you can merge the PR into the submission-INDICATORID br
 #### Stable HTML
 Each version of the indicator should have a stable HTML located in the same
 folder as the most recent HTML. HTML's on ecRxiv are self-contained, so if there is a myHTML_files/ folder in the PR, it can be deleted and it should not affect the HTML. This means you can simply make a copy of the HTML and rename it to make a stable HTML. Name it like this: INDICATORID_XXX_version_x_y_z; where XXX is the indicator ID number, and x.y.z is the version number.
+
+
